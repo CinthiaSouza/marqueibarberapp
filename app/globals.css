@@ -1,26 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* ── Cores base ─────────────────────────────────── */
+  --color-mb-bg:         #111111;
+  --color-mb-bg2:        #1A1A1A;
+  --color-mb-bg3:        #242424;
+  --color-mb-bg4:        #2E2E2E;
+  --color-mb-border:     rgba(255,255,255,0.07);
+  --color-mb-yellow:     #F5C028;
+  --color-mb-yellow-tint:rgba(245,192,40,0.13);
+  --color-mb-gold:       #CF9B63;
+  --color-mb-gold-tint:  rgba(207,155,99,0.15);
+  --color-mb-white:      #FFFFFF;
+  --color-mb-gray:       rgba(255,255,255,0.5);
+  --color-mb-dim:        rgba(255,255,255,0.25);
+  --color-mb-red:        #FF453A;
+  --color-mb-red-tint:   rgba(255,69,58,0.12);
+  --color-mb-green:      #30D158;
+  --color-mb-green-tint: rgba(48,209,88,0.12);
+  --color-mb-whatsapp:   #25D366;
+
+  /* ── Tipografia ─────────────────────────────────── */
+  --font-sans: 'Manrope', system-ui, sans-serif;
+
+  /* ── Border radius ──────────────────────────────── */
+  --radius-card:  18px;
+  --radius-btn:   14px;
+  --radius-input: 13px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+html, body {
+  height: 100%;
+  background: var(--color-mb-bg);
+  color: var(--color-mb-white);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+input::placeholder {
+  color: var(--color-mb-dim);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
 }
