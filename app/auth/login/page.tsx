@@ -1,15 +1,15 @@
 'use client'
 
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { Button, Input, OrDivider } from '@/components/ui'
 
-export default function LoginPage() {
+function LoginForm() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const redirect = searchParams.get('redirect') ?? '/dashboard'
+  const redirectTo = searchParams.get('redirect') ?? '/dashboard'
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -31,7 +31,7 @@ export default function LoginPage() {
       return
     }
 
-    router.push(redirect)
+    router.push(redirectTo)
     router.refresh()
   }
 
@@ -39,66 +39,60 @@ export default function LoginPage() {
     await supabase.auth.signInWithOAuth({
       provider,
       options: {
-        redirectTo: `${window.location.origin}/auth/callback?next=${redirect}`,
+        redirectTo: `${window.location.origin}/auth/callback?next=${redirectTo}`,
       },
     })
   }
 
   return (
+    <div className="bg-mb-bg2 rounded-[20px] border border-white/7 p-6">
+      <h1 className="text-white font-bold text-xl mb-6">Entrar na conta</h1>
+
+      <Button variant="outline" onClick={() => handleOAuth('google')} className="mb-3 gap-3">
+        <GoogleIcon />
+        Continuar com Google
+      </Button>
+
+      <OrDivider />
+
+      <form onSubmit={handleLogin} className="flex flex-col gap-4 mt-4">
+        <Input
+          label="E-mail"
+          type="email"
+          placeholder="seu@email.com"
+          value={email}
+          onChange={e => setEmail(e.target.value)}
+          required
+        />
+        <Input
+          label="Senha"
+          type="password"
+          placeholder="••••••••"
+          value={password}
+          onChange={e => setPassword(e.target.value)}
+          required
+        />
+        {error && <p className="text-mb-red text-sm">{error}</p>}
+        <Button type="submit" loading={loading} className="mt-2">
+          Entrar
+        </Button>
+      </form>
+    </div>
+  )
+}
+
+export default function LoginPage() {
+  return (
     <div className="min-h-screen bg-mb-bg flex flex-col items-center justify-center px-6">
       <div className="w-full max-w-sm">
-        {/* Logo */}
         <div className="text-center mb-8">
-          <div className="text-mb-yellow font-bold text-2xl tracking-tight mb-1">
-            Marquei Barber
-          </div>
+          <div className="text-mb-yellow font-bold text-2xl tracking-tight mb-1">Marquei Barber</div>
           <p className="text-mb-gray text-sm">Painel do parceiro</p>
         </div>
 
-        {/* Card */}
-        <div className="bg-mb-bg2 rounded-[20px] border border-white/7 p-6">
-          <h1 className="text-white font-bold text-xl mb-6">Entrar na conta</h1>
-
-          {/* OAuth */}
-          <Button
-            variant="outline"
-            onClick={() => handleOAuth('google')}
-            className="mb-3 gap-3"
-          >
-            <GoogleIcon />
-            Continuar com Google
-          </Button>
-
-          <OrDivider />
-
-          {/* Form */}
-          <form onSubmit={handleLogin} className="flex flex-col gap-4 mt-4">
-            <Input
-              label="E-mail"
-              type="email"
-              placeholder="seu@email.com"
-              value={email}
-              onChange={e => setEmail(e.target.value)}
-              required
-            />
-            <Input
-              label="Senha"
-              type="password"
-              placeholder="••••••••"
-              value={password}
-              onChange={e => setPassword(e.target.value)}
-              required
-            />
-
-            {error && (
-              <p className="text-mb-red text-sm">{error}</p>
-            )}
-
-            <Button type="submit" loading={loading} className="mt-2">
-              Entrar
-            </Button>
-          </form>
-        </div>
+        <Suspense fallback={<div className="bg-mb-bg2 rounded-[20px] border border-white/7 p-6 h-64" />}>
+          <LoginForm />
+        </Suspense>
 
         <p className="text-center text-mb-gray text-sm mt-6">
           Não tem conta?{' '}
